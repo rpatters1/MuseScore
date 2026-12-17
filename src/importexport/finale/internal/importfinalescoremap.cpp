@@ -102,7 +102,7 @@ static ClefType toMuseScoreClefType(const MusxInstance<options::ClefOptions::Cle
         }
         for (int i = 0; i < int(ClefType::MAX); ++i) {
             ClefType ct = ClefType(i);
-            if (ClefInfo::symId(ct) == clefSym && ClefInfo::pitchOffset(ct) + clefDef->middleCPos == 35) {
+            if (engraving::ClefInfo::symId(ct) == clefSym && engraving::ClefInfo::pitchOffset(ct) + clefDef->middleCPos == 35) {
                 return ct;
             }
         }
@@ -121,8 +121,8 @@ static ClefType toMuseScoreClefType(const MusxInstance<options::ClefOptions::Cle
     // Final attempt: prioritise clef type (C/G/F/Tab/Perc)
     for (int i = 0; i < int(ClefType::MAX); ++i) {
         ClefType ct = ClefType(i);
-        if (ClefInfo::pitchOffset(ct) + clefDef->middleCPos == /*MuseScore line for middle C*/ 35) {
-            String clefSymName = String::fromAscii(SymNames::nameForSymId(ClefInfo::symId(ct)).ascii());
+        if (engraving::ClefInfo::pitchOffset(ct) + clefDef->middleCPos == /*MuseScore line for middle C*/ 35) {
+            String clefSymName = String::fromAscii(SymNames::nameForSymId(engraving::ClefInfo::symId(ct)).ascii());
             if ((clefType == MusxClefType::G && clefSymName.contains(u"gClef"))
                 || (clefType == MusxClefType::C && clefSymName.contains(u"cClef"))
                 || (clefType == MusxClefType::F && clefSymName.contains(u"fClef"))) {
